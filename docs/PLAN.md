@@ -23,6 +23,7 @@ Bu bir öneridir. Ekip kendine göre değiştirmeli.
 |---|---|
 | Atık listesi, puan ve seviye kuralları (`veriler.js`, `kurallar.js`) | Üye 1 |
 | Süre, sürükle-bırak ve ekran geçişleri (`oyun.js`) | Üye 2 |
-| Renkler ve yerleşim (`index.html`, `stil.css`) | Üye 1 |
+| Ekranlar, yerleşim ve temalar (`index.html`, `stil.css`, `sahne.css`) | Üye 1 |
+| Çizimler ve efektler (`cizimler.js`, `efektler.js`) | Üye 2 |
 | iPhone ve Android telefonda deneme | Üye 2 |
 | Sunum ve kod anlatımı | Üye 1 ve Üye 2 |

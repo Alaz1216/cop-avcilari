@@ -5,61 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Çöp Avcıları</title>
   <meta name="description" content="Atıkları doğru geri dönüşüm kutusuna taşıdığın üç seviyeli oyun.">
-  <meta name="theme-color" content="#2f6638">
+  <meta name="theme-color" content="#4fb8f0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Çöp Avcıları">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="ikonlar/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="ikonlar/ikon-180.png">
+  <link rel="stylesheet" href="css/sahne.css">
   <link rel="stylesheet" href="css/stil.css">
 </head>
-<body>
+<body data-tema="0">
+  <!-- Arka plan: içini js/cizimler.js doldurur -->
+  <div id="sahne" aria-hidden="true">
+    <div class="yildizlar"></div>
+    <div class="gunes"></div>
+    <div class="bulut bulut1"></div>
+    <div class="bulut bulut2"></div>
+    <div class="bulut bulut3"></div>
+    <div class="manzara"></div>
+    <div class="pervane pervane1"></div>
+    <div class="pervane pervane2"></div>
+    <div class="pervane pervane3"></div>
+    <div class="pervane pervane4"></div>
+  </div>
+
   <main>
     <!-- 1. Başlangıç ekranı -->
-    <section id="baslangic" class="ekran kart">
-      <img src="ikonlar/ikon.svg" alt="" width="120" height="120">
-      <h1>Çöp Avcıları</h1>
-      <p>Atığı parmağınla veya fareyle doğru kutuya sürükle. Süre bitmeden hepsini ayır!</p>
-      <ul class="kurallar">
-        <li><b>+10</b> doğru kutu</li>
-        <li><b>−5</b> yanlış kutu</li>
-        <li><b>3</b> seviye</li>
-      </ul>
-      <p>En yüksek skor: <b id="enYuksek">0</b></p>
-      <button id="baslaDugmesi" class="dugme">Başla</button>
+    <section id="baslangic" class="ekran">
+      <h1 class="logo"><span>Çöp</span> <span>Avcıları</span></h1>
+      <div class="vitrin" aria-hidden="true">
+        <div class="vitrinAtiklari"></div>
+        <div class="vitrinKutulari"></div>
+      </div>
+      <div class="panel girisPaneli">
+        <p>Atığı parmağınla veya fareyle doğru kutuya sürükle. Süre bitmeden hepsini ayır!</p>
+        <ul class="kurallar">
+          <li class="yesil"><b>+10</b> doğru kutu</li>
+          <li class="kirmizi"><b>−5</b> yanlış kutu</li>
+          <li class="mor"><b>3</b> seviye</li>
+        </ul>
+        <p class="rekor">En yüksek skor: <b id="enYuksek">0</b></p>
+        <button id="baslaDugmesi" class="dugme">Başla</button>
+      </div>
     </section>
 
     <!-- 2. Oyun ekranı -->
     <section id="oyun" class="ekran" hidden>
       <div class="ustBilgi">
-        <span>Seviye <b id="seviyeYazisi">1</b></span>
-        <span>Skor <b id="skorYazisi">0</b></span>
-        <span>Kalan <b id="kalanYazisi">0</b></span>
-        <span><b id="sureYazisi">0</b> sn</span>
+        <span class="mor">Seviye <b id="seviyeYazisi">1</b></span>
+        <span class="turuncu">Skor <b id="skorYazisi">0</b></span>
+        <span class="yesil">Kalan <b id="kalanYazisi">0</b></span>
+        <span class="mavi" id="sureKutusu">Süre <b id="sureYazisi">0</b></span>
       </div>
+      <div class="sureCubugu" aria-hidden="true"><div id="sureDolgusu"></div></div>
       <h2 id="gorev"></h2>
-      <div class="oyunAlani"><div id="atik"></div></div>
+      <div class="oyunAlani">
+        <div class="isinlar" aria-hidden="true"></div>
+        <div id="atik"></div>
+      </div>
       <p id="mesaj" role="status"></p>
       <div class="kutular">
-        <button class="kutu kagit" data-tur="kagit">Kâğıt</button>
-        <button class="kutu cam" data-tur="cam">Cam</button>
-        <button class="kutu plastik" data-tur="plastik">Plastik</button>
+        <button class="kutu kagit" data-tur="kagit" aria-label="Kâğıt kutusu"></button>
+        <button class="kutu cam" data-tur="cam" aria-label="Cam kutusu"></button>
+        <button class="kutu plastik" data-tur="plastik" aria-label="Plastik kutusu"></button>
       </div>
     </section>
 
     <!-- 3. Sonuç ekranı -->
-    <section id="sonuc" class="ekran kart" hidden>
-      <h1 id="sonucBaslik"></h1>
-      <p id="sonucAciklama"></p>
-      <p class="buyukSkor" id="sonucSkor"></p>
-      <p>Doğru: <b id="dogruYazisi"></b> · Yanlış: <b id="yanlisYazisi"></b></p>
-      <button id="devamDugmesi" class="dugme"></button>
-      <button id="anaMenuDugmesi" class="dugme ikincil">Ana ekran</button>
+    <section id="sonuc" class="ekran" hidden>
+      <div class="panel sonucPaneli">
+        <div id="yildizlar" role="img"></div>
+        <h1 id="sonucBaslik"></h1>
+        <p id="sonucAciklama"></p>
+        <p class="buyukSkor" id="sonucSkor"></p>
+        <p class="sayilar"><span class="yesil">Doğru: <b id="dogruYazisi"></b></span> <span class="kirmizi">Yanlış: <b id="yanlisYazisi"></b></span></p>
+        <button id="devamDugmesi" class="dugme"></button>
+        <button id="anaMenuDugmesi" class="dugme ikincil">Ana ekran</button>
+      </div>
     </section>
   </main>
 
+  <!-- Konfeti, uçan puan ve kutuya giren atık burada gösterilir -->
+  <div id="efektler" aria-hidden="true"></div>
+
   <script src="js/veriler.js"></script>
   <script src="js/kurallar.js"></script>
+  <script src="js/cizimler.js"></script>
+  <script src="js/efektler.js"></script>
   <script src="js/oyun.js"></script>
 </body>
 </html>

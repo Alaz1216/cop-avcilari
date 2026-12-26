@@ -24,11 +24,15 @@ flowchart TD
 |---|---|
 | Başlangıç | Kısa kural özeti, en yüksek skor, Başla düğmesi |
 | Oyun | Üstte seviye, skor, kalan atık ve süre. Ortada atık. Altta üç kutu |
-| Sonuç | Skor, doğru ve yanlış sayısı, devam düğmesi |
+| Sonuç | Yıldızlar, skor, doğru ve yanlış sayısı, devam düğmesi |
 
 ## Kararlar
 
 - **Kutu renkleri:** kâğıt mavi, cam yeşil, plastik sarı. Renkleri ayırt edemeyenler için kutuların adı da yazıyor.
 - **Geri bildirim:** Yanlış seçimde yalnızca puan düşmüyor, doğru kutu da yazıyor.
 - **Skor eksiye inebilir:** Böylece skor sıfırken yapılan yanlış da görünür.
-- **Süre uyarısı:** Son beş saniyede süre kırmızı olur.
+- **Süre uyarısı:** Süre çubuğu kısalır. Son beş saniyede süre kutusu kırmızı olur.
+- **Karakterler:** Kutuların yüzü var. Doğru atıkta sevinir, yanlışta üzülürler. Atık yaklaşınca kapak açılır, böylece oyuncu nereye bırakacağını görür.
+- **Seviye temaları:** Gündüz, gün batımı ve gece. Oyuncu ilerlediğini sahneden de anlar. Aynı çizim kullanılır, yalnızca `sahne.css` içindeki renkler değişir.
+- **Çizimler:** Hepsi SVG. Her ekran boyutunda net görünür ve az yer kaplar.
+- **Hareketi azaltma:** Telefonda bu ayar açıksa animasyonlar ve konfeti kapanır.

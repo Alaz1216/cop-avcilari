@@ -1,0 +1,112 @@
+/* Arka plan sahnesi ve seviye temaları */
+
+/* ---- 1. seviye: gündüz ---- */
+body {
+  --gok: linear-gradient(#3aa9f0, #9adcff 55%, #e9fbe6);
+  --dag: #a4dcc6; --bina: #86b9d8; --pencere: #e4f6ff;
+  --tepe: #86d46c; --cim: #58b94c; --cimKoyu: #3c943c; --yol: #e9dcc0;
+  --agac: #3a9d4b; --agacAcik: #6fcf5f; --govde: #8a5a34;
+  --duvar: #fff1d6; --cati: #e8684a; --direk: #f4f8fb;
+  --bulut: #ffffff; --lamba: #f3f6f9; --lambaGucu: 0; --yildizGucu: 0;
+}
+
+/* ---- 2. seviye: gün batımı ---- */
+body[data-tema="1"] {
+  --gok: linear-gradient(#5a4aa8, #e5689a 45%, #ffb469 75%, #ffe2a0);
+  --dag: #c4719a; --bina: #8a5a93; --pencere: #ffe08a;
+  --tepe: #b79a4a; --cim: #8aa042; --cimKoyu: #6b7f30; --yol: #ecc79a;
+  --agac: #6d8a3a; --agacAcik: #b3b84e; --govde: #6e4530;
+  --duvar: #ffdcb8; --cati: #b5476a; --direk: #ffe9da;
+  --bulut: #ffd0c4; --lamba: #ffe9a3; --lambaGucu: .6;
+}
+
+/* ---- 3. seviye: gece ---- */
+body[data-tema="2"] {
+  --gok: linear-gradient(#0c1445, #24398a 55%, #5f79c4);
+  --dag: #33508c; --bina: #1f3166; --pencere: #ffdc73;
+  --tepe: #2b7363; --cim: #235f50; --cimKoyu: #174538; --yol: #7f8bb5;
+  --agac: #1c5b50; --agacAcik: #348a70; --govde: #4a3a3f;
+  --duvar: #a9b0d6; --cati: #6b4a86; --direk: #b9c6e6;
+  --bulut: #7d90cc; --lamba: #ffe58a; --lambaGucu: .9; --yildizGucu: 1;
+}
+
+#sahne {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--gok);
+  pointer-events: none;
+  --birim: .124vh;                /* sahne çizimindeki 1 birimin ekrandaki boyu */
+}
+#sahne svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.manzara {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(2400 * var(--birim));
+  height: calc(500 * var(--birim));
+  transform: translateX(-50%);
+}
+.lambaIsigi { opacity: var(--lambaGucu); }
+
+/* Türbin kanatları: --x ve --y, sahne çizimindeki direğin tepesi */
+.pervane {
+  position: absolute;
+  left: calc(50% + (var(--x) - 800 - 65) * var(--birim));
+  bottom: calc((500 - var(--y) - 65) * var(--birim));
+  width: calc(130 * var(--birim));
+  height: calc(130 * var(--birim));
+  animation: don 9s linear infinite;
+}
+.pervane1 { --x: 748; --y: 190; }
+.pervane2 { --x: 858; --y: 228; animation-duration: 7s; scale: .8; }
+.pervane3 { --x: 250; --y: 180; animation-duration: 11s; }
+.pervane4 { --x: 1330; --y: 185; animation-duration: 8s; }
+
+.gunes {
+  position: absolute;
+  top: 9vh;
+  right: max(6vw, calc(50% - 420px));
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbd6, #ffd83b 70%);
+  box-shadow: 0 0 0 16px rgba(255, 240, 150, .35), 0 0 0 36px rgba(255, 240, 150, .18), 0 0 90px 30px rgba(255, 236, 140, .5);
+}
+[data-tema="1"] .gunes {
+  top: 34vh;
+  background: radial-gradient(circle at 40% 35%, #fff0b8, #ff8e4d 75%);
+  box-shadow: 0 0 0 16px rgba(255, 190, 120, .3), 0 0 0 36px rgba(255, 170, 120, .18), 0 0 100px 40px rgba(255, 170, 100, .5);
+}
+[data-tema="2"] .gunes {
+  background:
+    radial-gradient(circle at 62% 38%, #cfd6ee 0 9px, transparent 10px),
+    radial-gradient(circle at 34% 62%, #cfd6ee 0 13px, transparent 14px),
+    radial-gradient(circle at 68% 72%, #cfd6ee 0 6px, transparent 7px),
+    #f4f6ff;
+  box-shadow: 0 0 0 14px rgba(220, 228, 255, .12), 0 0 80px 24px rgba(200, 212, 255, .4);
+}
+
+.yildizlar {
+  position: absolute;
+  inset: 0 0 40%;
+  opacity: var(--yildizGucu);
+  background-image:
+    radial-gradient(circle, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle, #ffeeb0 1.3px, transparent 1.9px),
+    radial-gradient(circle, #cfe0ff 1px, transparent 1.6px);
+  background-size: 137px 149px, 89px 113px, 61px 71px;
+  background-position: 20px 30px, 60px 10px, 5px 45px;
+  animation: parilda 3s ease-in-out infinite alternate;
+}
+
+.bulut { position: absolute; left: -220px; width: 180px; height: 81px; animation: bulutGec 70s linear infinite; }
+.bulut1 { top: 13vh; animation-delay: -20s; }
+.bulut2 { top: 25vh; width: 120px; height: 54px; opacity: .85; animation-duration: 95s; animation-delay: -62s; }
+.bulut3 { top: 4vh; width: 140px; height: 63px; opacity: .9; animation-duration: 82s; animation-delay: -50s; }
+
+@keyframes don { to { transform: rotate(360deg); } }
+@keyframes parilda { to { opacity: calc(var(--yildizGucu) * .55); } }
+@keyframes bulutGec { to { transform: translateX(calc(100vw + 440px)); } }

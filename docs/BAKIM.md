@@ -1,5 +1,24 @@
 # Bakım notu
 
+## 1.1.0
+
+**Görseller yenilendi**
+
+- **Geri bildirim:** İlk sürümün grafikleri çok sade bulundu.
+- **Değişiklik:** Atıklar ve kutular yeniden çizildi. Şehir ve park arka planı, üç seviye teması, konfeti, uçan puanlar, süre çubuğu ve yıldızlar eklendi. Puan ve seviye kuralları aynı kaldı.
+
+**Yenileme sırasında bulunan sorun: dar ekranda sayfa yana kayıyordu**
+
+- **Neden:** 320 piksel genişlikte, atığın arkasında dönen ışık demetinin köşeleri ekranın dışına taşıyordu.
+- **Çözüm:** `css/stil.css` içinde dönen parça, taşanı gizleyen sabit bir dairenin içine alındı.
+- **Tekrar test:** Altı ekran boyutunda ve üç ekranda taşma kalmadı.
+
+**Konfeti sonraki seviyeye taşıyordu**
+
+- **Sorun:** "Sonraki seviye"ye hemen basılınca önceki konfeti atığın üzerine yağmaya devam ediyordu.
+- **Çözüm:** Seviye başlarken `efektleriTemizle()` çağrılıyor.
+- **Tekrar test:** Yeni seviye açıldığında ekranda efekt kalmadı.
+
 ## 1.0.0
 
 **1. Hızlı sürüklemeden sonraki dokunuş kayboluyordu**
@@ -17,4 +36,4 @@
 
 ## Oyunu güncellerken
 
-`sw.js` içindeki `KAYIT_ADI` sürümünü artırın (`v1` → `v2`). Yeni dosya eklediyseniz `DOSYALAR` listesine de yazın.
+`sw.js` içindeki `KAYIT_ADI` sürümünü artırın (örneğin `v2` → `v3`). Yeni dosya eklediyseniz `DOSYALAR` listesine de yazın.

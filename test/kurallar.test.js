@@ -2,7 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const { ATIKLAR, KUTU_ADLARI } = require("../js/veriler.js");
-const { SEVIYELER, dogruKutuMu, yeniSkor, rastgeleAtik } = require("../js/kurallar.js");
+const { SEVIYELER, dogruKutuMu, yeniSkor, rastgeleAtik, yildizSayisi } = require("../js/kurallar.js");
+const { ATIK_CIZIMLERI } = require("../js/cizimler.js");
 
 const gazete = ATIKLAR.find(atik => atik.ad === "Gazete");
 
@@ -44,4 +45,12 @@ test("her atığın geçerli bir kutusu, her kutunun en az bir atığı vardır"
   for (const tur of Object.keys(KUTU_ADLARI)) {
     assert.ok(ATIKLAR.some(atik => atik.tur === tur), tur);
   }
+});
+
+test("her atığın bir resmi vardır", () => {
+  for (const atik of ATIKLAR) assert.ok(ATIK_CIZIMLERI[atik.cizim], atik.ad);
+});
+
+test("yıldız sayısı hata arttıkça azalır", () => {
+  assert.deepEqual([0, 1, 2, 3, 10].map(yildizSayisi), [3, 2, 2, 1, 1]);
 });

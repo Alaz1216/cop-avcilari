@@ -1,6 +1,6 @@
 # Test kaydı
 
-Tarih: 27.12.2026. Testler bilgisayardaki Google Chrome'da otomatik olarak çalıştırıldı. Dokunmatik ekran ve telefon boyutları taklit edildi, **gerçek telefonda henüz denenmedi**.
+Tarih: 27.12.2026. Testler bilgisayardaki Google Chrome'da otomatik olarak çalıştırıldı. Dokunmatik ekran ve telefon boyutları taklit edildi, **gerçek telefonda henüz denenmedi**. Bütün testler 1.1.0 sürümünde tekrarlandı.
 
 | No | Adım | Beklenen | Gerçek sonuç | Durum |
 |---|---|---|---|---|
@@ -15,10 +15,14 @@ Tarih: 27.12.2026. Testler bilgisayardaki Google Chrome'da otomatik olarak çal�
 | 9 | `index.html` dosyasını doğrudan aç, fareyle sürükle | Oyun çalışır | Skor 10 oldu, hata çıkmadı | Geçti |
 | 10 | Hızlı sürüklemeden hemen sonra kutuya dokun | Dokunuş sayılır | İlk denemede sayılmadı, düzeltmeden sonra sayıldı | Düzeltildi |
 | 11 | 667×375 yatay ekranda başlangıcı aç | "Başla" düğmesi görünür | İlk denemede görünmedi, düzeltmeden sonra göründü | Düzeltildi |
+| 12 | 320×568 ekranda oyunu aç | Sayfa yana kaymaz | İlk denemede kaydı, düzeltmeden sonra kaymadı | Düzeltildi |
+| 13 | Seviye bitince hemen "Sonraki seviye"ye bas | Önceki konfeti yeni seviyede görünmez | İlk denemede göründü, düzeltmeden sonra görünmedi | Düzeltildi |
+| 14 | Safari'nin motoru WebKit'te, iPhone 13 boyutunda yanlış ve doğru kutuyu dene | Skor −5, sonra +10 değişir, görüntü bozulmaz | Skor −5, sonra 5 oldu, görüntü doğru | Geçti |
+| 15 | İnternetsizken yazı tipini kontrol et | Türkçe harfli yazı tipi yüklenir | Yüklendi | Geçti |
 
-11. maddedeki yerleşim testi 320×568, 390×844 ve 1280×800 boyutlarında da yapıldı ve üç ekranda da taşma çıkmadı.
+Yerleşim testi 320×568, 390×844, 667×375, 844×390, 768×1024 ve 1280×800 boyutlarında yapıldı. Üç ekranda da taşma kalmadı.
 
-Kurallar için ayrıca altı otomatik test var (`npm test`). Altısı da geçti.
+Kurallar için ayrıca sekiz otomatik test var (`npm test`). Sekizi de geçti.
 
 ## Gerçek telefonda denenecekler
 

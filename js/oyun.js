@@ -28,12 +28,17 @@ function bilgileriYaz() {
   bul("skorYazisi").textContent = skor;
   bul("kalanYazisi").textContent = kalanAtik;
   bul("sureYazisi").textContent = kalanSure;
-  bul("sureYazisi").classList.toggle("sureAz", kalanSure <= 5);
+  bul("sureKutusu").classList.toggle("sureAz", kalanSure <= 5);
+  bul("sureDolgusu").style.transform = `scaleX(${kalanSure / SEVIYELER[seviye].sure})`;
 }
 
 function mesajYaz(yazi, sinif) {
   bul("mesaj").textContent = yazi;
   bul("mesaj").className = sinif;
+}
+
+function kutuyuBul(tur) {
+  return document.querySelector(`.kutu[data-tur="${tur}"]`);
 }
 
 // ---- Seviye akışı ----
@@ -46,6 +51,8 @@ function seviyeBaslat(yeniSeviye) {
   yanlisSayisi = 0;
   oynaniyor = true;
 
+  document.body.dataset.tema = seviye;   // gündüz, gün batımı, gece
+  efektleriTemizle();
   mesajYaz("", "");
   atikGetir();
   bilgileriYaz();
@@ -64,7 +71,7 @@ function saniyeGecti() {
 
 function atikGetir() {
   simdikiAtik = rastgeleAtik(ATIKLAR, simdikiAtik);
-  atikKutusu.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${simdikiAtik.cizim}</svg>`;
+  atikKutusu.innerHTML = atikSvg(simdikiAtik.cizim);
   bul("gorev").textContent = simdikiAtik.gorevAdi + " doğru kutuya taşı";
 }
 
@@ -73,16 +80,19 @@ function cevapla(kutuTuru) {
   if (!oynaniyor) return;        // tur bittiyse girişi kabul etme
 
   const dogruMu = dogruKutuMu(simdikiAtik, kutuTuru);
+  const kutu = kutuyuBul(kutuTuru);
   skor = yeniSkor(skor, dogruMu);
 
   if (dogruMu) {
     dogruSayisi++;
     kalanAtik--;
     mesajYaz("Doğru! +10 puan", "dogru");
+    dogruEfekti(atikKutusu, kutu);
     if (kalanAtik > 0) atikGetir();
   } else {
     yanlisSayisi++;              // aynı atık kalır, oyuncu yeniden dener
-    mesajYaz(`Yanlış kutu, −5 puan. ${simdikiAtik.ad} ${KUTU_ADLARI[simdikiAtik.tur]} kutusuna atılır.`, "yanlis");
+    mesajYaz(`Yanlış kutu, −5 puan. ${simdikiAtik.ad} ${KUTU_ADLARI[simdikiAtik.tur].toLocaleLowerCase("tr")} kutusuna atılır.`, "yanlis");
+    yanlisEfekti(kutu);
   }
 
   bilgileriYaz();
@@ -111,6 +121,8 @@ function seviyeyiBitir(kazandiMi) {
     dugme = "Yeniden oyna";
   }
 
+  yildizlariGoster(kazandiMi ? yildizSayisi(yanlisSayisi) : 0);
+  if (kazandiMi) konfetiYagdir();
   bul("sonucBaslik").textContent = baslik;
   bul("sonucAciklama").textContent = aciklama;
   bul("sonucSkor").textContent = skor;
@@ -147,6 +159,7 @@ function enYuksekSkoruKaydet() {
 }
 
 function anaEkraniAc() {
+  document.body.dataset.tema = 0;
   bul("enYuksek").textContent = enYuksekSkoruOku();
   ekranGoster("baslangic");
 }
@@ -163,10 +176,12 @@ function altindakiKutu(x, y) {
 
 function kutuyuVurgula(secilen) {
   kutular.forEach(kutu => kutu.classList.toggle("uzerinde", kutu === secilen));
+  atikKutusu.classList.toggle("kutuda", Boolean(secilen));
 }
 
 function suruklemeyiBirak() {
   parmak = null;
+  atikKutusu.classList.remove("surukleniyor");
   atikKutusu.style.transform = "";
   kutuyuVurgula(null);
 }
@@ -177,6 +192,7 @@ atikKutusu.addEventListener("pointerdown", olay => {
   baslangicX = olay.clientX;
   baslangicY = olay.clientY;
   atikKutusu.setPointerCapture(parmak);
+  atikKutusu.classList.add("surukleniyor");
 });
 
 atikKutusu.addEventListener("pointermove", olay => {
@@ -190,8 +206,11 @@ atikKutusu.addEventListener("pointermove", olay => {
 atikKutusu.addEventListener("pointerup", olay => {
   if (olay.pointerId !== parmak) return;
   const kutu = altindakiKutu(olay.clientX, olay.clientY);
-  suruklemeyiBirak();
+  const birakilanAtik = simdikiAtik;
+  const birakilanYer = atikKutusu.style.transform;
   if (kutu) cevapla(kutu.dataset.tur);
+  suruklemeyiBirak();
+  if (oynaniyor && simdikiAtik === birakilanAtik) yerineKaydir(atikKutusu, birakilanYer);
 });
 
 atikKutusu.addEventListener("pointercancel", suruklemeyiBirak);
@@ -204,6 +223,7 @@ atikKutusu.addEventListener("touchstart", olay => olay.preventDefault(), { passi
 kutular.forEach(kutu => kutu.addEventListener("click", () => cevapla(kutu.dataset.tur)));
 
 // ---- Başlangıç ----
+resimleriYerlestir();
 bul("baslaDugmesi").addEventListener("click", yeniOyun);
 bul("anaMenuDugmesi").addEventListener("click", anaEkraniAc);
 anaEkraniAc();

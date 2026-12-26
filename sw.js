@@ -1,9 +1,10 @@
 // Dosyaları cihaza kaydeder, böylece oyun internetsiz de açılır.
 // Yeni dosya eklenince DOSYALAR listesine de yazılmalı ve sürüm artırılmalı.
-const KAYIT_ADI = "cop-avcilari-v1";
+const KAYIT_ADI = "cop-avcilari-v2";
 const DOSYALAR = [
-  "./", "index.html", "manifest.webmanifest", "css/stil.css",
-  "js/veriler.js", "js/kurallar.js", "js/oyun.js",
+  "./", "index.html", "manifest.webmanifest", "css/sahne.css", "css/stil.css",
+  "js/veriler.js", "js/kurallar.js", "js/cizimler.js", "js/efektler.js", "js/oyun.js",
+  "yazitipi/baloo2-latin.woff2", "yazitipi/baloo2-latin-ext.woff2",
   "ikonlar/ikon.svg", "ikonlar/ikon-180.png", "ikonlar/ikon-192.png", "ikonlar/ikon-512.png"
 ];
 

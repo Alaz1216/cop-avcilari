@@ -24,6 +24,12 @@ function rastgeleAtik(atiklar, oncekiAtik) {
   return adaylar[Math.floor(Math.random() * adaylar.length)];
 }
 
+// Biten seviyenin yıldızı: hatasız 3, en çok iki hatayla 2, daha fazlasıyla 1.
+function yildizSayisi(yanlisSayisi) {
+  if (yanlisSayisi === 0) return 3;
+  return yanlisSayisi <= 2 ? 2 : 1;
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { SEVIYELER, dogruKutuMu, yeniSkor, rastgeleAtik };
+  module.exports = { SEVIYELER, dogruKutuMu, yeniSkor, rastgeleAtik, yildizSayisi };
 }
