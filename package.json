@@ -1,0 +1,9 @@
+{
+  "name": "cop-avcilari",
+  "version": "1.0.0",
+  "description": "Geri dönüşüm oyunu",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
